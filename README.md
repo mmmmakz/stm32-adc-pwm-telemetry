@@ -150,6 +150,8 @@ T=1204ms N=1200 raw=2050 avg=2048 duty=35.0% mode=M ccr=1260 min=2040 max=2055
 ├── firmware/
 │   ├── main.c                   보드(Nucleo-F103RB)용 최종 소스 — HSE 8 MHz ×9 = 72 MHz, IWDG 사용
 │   └── main.h                   핀 맵 정의
+├── proteus/
+│   └── STM32F103C8_ADC_PWM.pdsprj  Proteus 시뮬레이션 원본 프로젝트 (Proteus 8.17)
 ├── project/
 │   └── ADC_PWM_C8/              Proteus 시뮬레이션용 프로젝트 (PlatformIO, STM32F103C8)
 │       ├── platformio.ini
@@ -174,6 +176,8 @@ pio run -e proteus          # .pio/build/proteus/firmware.elf
 ```
 
 Proteus에서 MCU의 Program File을 `.pio/build/proteus/firmware.elf`로 지정하고, Configure Power Rails에서 `3.3` 터미널을 3.3 V에 매핑한 뒤 가상 터미널을 115200 8N1로 열면 된다.
+
+회로 원본은 `proteus/STM32F103C8_ADC_PWM.pdsprj`(Proteus 8.17 저장본)로 함께 넣어 두었다. 열면 MCU(STM32F103C8)의 Program File이 `.pio\build\nucleo_f103rb\firmware.elf`로 기억되어 있으므로, 위에서 빌드한 `.pio/build/proteus/firmware.elf`로 다시 지정하면 그대로 시뮬레이션된다.
 
 이 프로젝트는 `SystemClock_Config()`와 `MX_IWDG_Init()` 호출이 주석 처리되어 있어서 내부 HSI 8 MHz로 돈다. 그래서 시간축(`N` 증가율, PWM 주기)을 읽을 때는 HSE 72 MHz 기준으로 9배를 보정해야 한다. 시뮬레이터에서 `N`이 100 ms당 11~12씩 늘고 PWM 주기가 450 µs로 보인 것이 이 때문이다.
 
@@ -230,6 +234,7 @@ Proteus에서 MCU의 Program File을 `.pio/build/proteus/firmware.elf`로 지정
 - **보고서**: 사이버캠퍼스에 PDF로 제출(8장 구성). 학번·이름이 들어가서 이 저장소에는 넣지 않았다.
 - **소스**: `firmware/`(보드용), `project/ADC_PWM_C8/`(시뮬레이션용)
 - **회로·캡처**: `docs/figures/` — Proteus 회로, 오실로스코프 파형, 가상 터미널, CubeMX 설정 화면
+- **Proteus 원본**: `proteus/STM32F103C8_ADC_PWM.pdsprj` — 시뮬레이션 회로·계측기·펌웨어 설정이 들어 있는 프로젝트 파일
 - **시연 영상**: YouTube에 전체 공개로 올리고 LMS에 링크 제출(4장)
 - **태그**: `v1.0-final`
 - 저장소에는 이름·학번·이메일·로컬 경로를 넣지 않았다.

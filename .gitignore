@@ -1,0 +1,14 @@
+# build output
+.pio/
+.pioenvs/
+build/
+*.o
+*.elf
+*.bin
+*.hex
+*.map
+
+# editor / OS
+.vscode/
+.DS_Store
+Thumbs.db
